@@ -1,0 +1,315 @@
+; ============================================================================
+; WUI BLOCKER MANAGER - WINDOWS AUTORUN & SHELL MEDIA CONFIGURATION
+; ============================================================================
+; File Name       : autorun.inf
+; Product Name    : WUI Blocker Manager
+; Version         : 1.0.0.0
+; Target OS       : Windows 7 / 8 / 8.1 / 10 / 11 (x86 & x64)
+; Execution Mode  : Pure Console PowerShell (Zero Windows Forms Dependency)
+; Compiler Stack  : .NET Framework v4.0.30319 (32-bit & 64-bit csc.exe)
+; Certificate     : WUIBlockerManager_certificate.cer (LocalMachine\Root)
+; Install Path    : C:\Program Files (x86)\WUI Blocker Manager
+; ============================================================================
+;
+; DESCRIPTION:
+;   This configuration file defines AutoPlay, AutoRun, drive branding,
+;   custom Windows Explorer right-click context menu actions, and deployment
+;   metadata when WUI Blocker Manager is distributed on ISO images, optical
+;   discs (CD/DVD), virtual drives, or removable USB flash media.
+;
+; SECURITY NOTE:
+;   Modern Windows versions restrict automatic execution from USB drives.
+;   All administrative actions remain accessible through the drive's Explorer
+;   right-click context menu defined under the shell verbs below.
+;
+; CERTIFICATE PREREQUISITE:
+;   Running "Install WUI Blocker Manager" requires that the certificate file
+;   "WUIBlockerManager_certificate.cer" is installed into:
+;     Local Machine -> Trusted Root Certification Authorities
+;   If the certificate is not installed, install.ps1 will halt safely and
+;   display step-by-step instructions without force-closing the console.
+;
+; ============================================================================
+
+
+; ----------------------------------------------------------------------------
+; [AutoRun] - Default Configuration (32-bit x86 and Fallback Handler)
+; ----------------------------------------------------------------------------
+[AutoRun]
+; Display label shown in Windows Explorer for mounted ISO/CD/USB media
+label=WUI Blocker Manager v1.0
+
+; Icon displayed on the mounted drive (falls back to native shell icon if custom .ico is absent)
+icon=C:\Windows\System32\shell32.dll,21
+
+; Primary AutoPlay action text presented in the Windows AutoPlay prompt
+action=Install WUI Blocker Manager (Disable Windows Update)
+
+; Default executable command when AutoRun triggers on legacy or optical media
+open=powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+
+; ShellExecute handler for AutoPlay dialog compatibility
+shellexecute=powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+
+; Enforce Windows AutoPlay integration
+UseAutoPlay=1
+
+; Default context menu verb when double-clicking the drive
+shell=install
+
+; --- Context Menu Entry 1: Install WUI Blocker Manager ---
+shell\install=&Install WUI Blocker Manager (Disable Windows Update)
+shell\install\command=powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+
+; --- Context Menu Entry 2: Uninstall WUI Blocker Manager ---
+shell\uninstall=&Uninstall WUI Blocker Manager (Restore Windows Update)
+shell\uninstall\command=powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\uninstall.ps1"
+
+; --- Context Menu Entry 3: Generate Certificate & Sign Scripts ---
+shell\create=&Create Certificate and Sign Scripts (create.ps1)
+shell\create\command=powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\create.ps1"
+
+; --- Context Menu Entry 4: Open Certificate Import Wizard ---
+shell\installcert=Install &Certificate (WUIBlockerManager_certificate.cer)
+shell\installcert\command=rundll32.exe cryptext.dll,CryptExtAddCER .\WUIBlockerManager_certificate.cer
+
+; --- Context Menu Entry 5: View Certificate Details ---
+shell\viewcert=&View Certificate Properties
+shell\viewcert\command=rundll32.exe cryptext.dll,CryptExtOpenCER .\WUIBlockerManager_certificate.cer
+
+; --- Context Menu Entry 6: Open Plain-Text Manual ---
+shell\readmetxt=Open &README.txt Manual
+shell\readmetxt\command=notepad.exe .\README.txt
+
+; --- Context Menu Entry 7: Open GitHub Markdown Manual ---
+shell\readmemd=Open README.&md Documentation
+shell\readmemd\command=notepad.exe .\README.md
+
+; --- Context Menu Entry 8: Open Files Directory ---
+shell\openfiles=Open &Files Folder (HTML Pages)
+shell\openfiles\command=explorer.exe .\Files
+
+; --- Context Menu Entry 9: Open Install Confirmation HTML ---
+shell\thankyouinstall=Open Thankyou&install.html
+shell\thankyouinstall\command=cmd.exe /c start "" ".\Files\Thankyouinstall.html"
+
+; --- Context Menu Entry 10: Open Uninstall Confirmation HTML ---
+shell\thankyouuninstall=Open Thankyouu&ninstall.html
+shell\thankyouuninstall\command=cmd.exe /c start "" ".\Files\Thankyouuninstall.html"
+
+; --- Context Menu Entry 11: Verify .NET Framework csc.exe Compilers ---
+shell\verifycompilers=Verify .&NET csc.exe Compilers
+shell\verifycompilers\command=powershell.exe -NoProfile -NoExit -Command "Write-Host 'Checking .NET Compilers...' -ForegroundColor Cyan; Test-Path 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe'; Test-Path 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'"
+
+; --- Context Menu Entry 12: Open Target Installation Folder ---
+shell\openinstalled=Open Installed &Program Files Folder
+shell\openinstalled\command=explorer.exe "C:\Program Files (x86)\WUI Blocker Manager"
+
+; --- Context Menu Entry 13: Launch PowerShell Prompt Here ---
+shell\psprompt=Open &PowerShell Console Here
+shell\psprompt\command=powershell.exe -NoProfile -NoExit
+
+
+; ----------------------------------------------------------------------------
+; [AutoRun.Amd64] - 64-bit x64 Windows Specific Configuration
+; ----------------------------------------------------------------------------
+[AutoRun.Amd64]
+label=WUI Blocker Manager v1.0 (x64)
+icon=C:\Windows\System32\shell32.dll,21
+action=Install WUI Blocker Manager (64-bit & 32-bit Build)
+open=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+shellexecute=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+UseAutoPlay=1
+shell=install
+
+shell\install=&Install WUI Blocker Manager (Disable Windows Update)
+shell\install\command=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+
+shell\uninstall=&Uninstall WUI Blocker Manager (Restore Windows Update)
+shell\uninstall\command=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\uninstall.ps1"
+
+shell\create=&Create Certificate and Sign Scripts (create.ps1)
+shell\create\command=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\create.ps1"
+
+shell\installcert=Install &Certificate (WUIBlockerManager_certificate.cer)
+shell\installcert\command=%SystemRoot%\System32\rundll32.exe cryptext.dll,CryptExtAddCER .\WUIBlockerManager_certificate.cer
+
+shell\viewcert=&View Certificate Properties
+shell\viewcert\command=%SystemRoot%\System32\rundll32.exe cryptext.dll,CryptExtOpenCER .\WUIBlockerManager_certificate.cer
+
+shell\readmetxt=Open &README.txt Manual
+shell\readmetxt\command=%SystemRoot%\System32\notepad.exe .\README.txt
+
+shell\readmemd=Open README.&md Documentation
+shell\readmemd\command=%SystemRoot%\System32\notepad.exe .\README.md
+
+shell\openfiles=Open &Files Folder (HTML Pages)
+shell\openfiles\command=%SystemRoot%\explorer.exe .\Files
+
+shell\thankyouinstall=Open Thankyou&install.html
+shell\thankyouinstall\command=%SystemRoot%\System32\cmd.exe /c start "" ".\Files\Thankyouinstall.html"
+
+shell\thankyouuninstall=Open Thankyouu&ninstall.html
+shell\thankyouuninstall\command=%SystemRoot%\System32\cmd.exe /c start "" ".\Files\Thankyouuninstall.html"
+
+shell\verifycompilers=Verify .&NET csc.exe Compilers
+shell\verifycompilers\command=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -Command "Write-Host '=== .NET Framework v4.0.30319 Compiler Check ===' -ForegroundColor Cyan; Write-Host ('x86 csc.exe: ' + (Test-Path 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe')); Write-Host ('x64 csc.exe: ' + (Test-Path 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'))"
+
+shell\openinstalled=Open Installed &Program Files Folder
+shell\openinstalled\command=%SystemRoot%\explorer.exe "C:\Program Files (x86)\WUI Blocker Manager"
+
+shell\psprompt=Open &PowerShell Console Here
+shell\psprompt\command=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit
+
+
+; ----------------------------------------------------------------------------
+; [AutoRun.ARM64] - ARM64 Windows Compatibility Section
+; ----------------------------------------------------------------------------
+[AutoRun.ARM64]
+label=WUI Blocker Manager v1.0 (ARM64)
+icon=C:\Windows\System32\shell32.dll,21
+action=Install WUI Blocker Manager
+open=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+UseAutoPlay=1
+shell=install
+
+shell\install=&Install WUI Blocker Manager
+shell\install\command=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\install.ps1"
+
+shell\uninstall=&Uninstall WUI Blocker Manager
+shell\uninstall\command=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -File ".\uninstall.ps1"
+
+shell\installcert=Install &Certificate
+shell\installcert\command=%SystemRoot%\System32\rundll32.exe cryptext.dll,CryptExtAddCER .\WUIBlockerManager_certificate.cer
+
+
+; ----------------------------------------------------------------------------
+; [Content] - Media Content Sniffing Suppression
+; ----------------------------------------------------------------------------
+; Prevents Windows AutoPlay from scanning the package as music/photos/video
+[Content]
+MusicFiles=false
+PictureFiles=false
+VideoFiles=false
+
+
+; ----------------------------------------------------------------------------
+; [IgnoreContentPaths] - Exclude Directories from Media Indexing
+; ----------------------------------------------------------------------------
+[IgnoreContentPaths]
+Files
+
+
+; ----------------------------------------------------------------------------
+; [DeviceInstall] - INF & Manifest Path Reference
+; ----------------------------------------------------------------------------
+[DeviceInstall]
+DriverPath=C:\Program Files (x86)\WUI Blocker Manager
+DriverPath=C:\Program Files (x86)\WUI Blocker Manager\DriverManifests
+DriverPath=C:\Program Files (x86)\WUI Blocker Manager\CatalogStore
+
+
+; ----------------------------------------------------------------------------
+; [WUIBlocker.PackageMetadata] - Deployment Manifest Reference
+; ----------------------------------------------------------------------------
+[WUIBlocker.PackageMetadata]
+ProductName=WUI Blocker Manager
+ProductVersion=1.0.0.0
+PackageType=PowerShell-Console-Installer
+WindowsFormsUsed=False
+ConsoleOnly=True
+RequiresAdminElevation=True
+RequiresCertificateTrust=True
+InstallDirectory=C:\Program Files (x86)\WUI Blocker Manager
+TotalGeneratedFiles=189
+TotalSubfolders=12
+RootGeneratedFiles=21
+SubfolderGeneratedFiles=168
+SupportedExtensions=exe,dll,cat,xml,inf,ini,reg
+
+
+; ----------------------------------------------------------------------------
+; [WUIBlocker.CoreScripts] - Root Script Inventory
+; ----------------------------------------------------------------------------
+[WUIBlocker.CoreScripts]
+CreatorScript=create.ps1
+InstallerScript=install.ps1
+UninstallerScript=uninstall.ps1
+CertificateFile=WUIBlockerManager_certificate.cer
+ManualText=README.txt
+ManualMarkdown=README.md
+AutoRunConfig=autorun.inf
+
+
+; ----------------------------------------------------------------------------
+; [WUIBlocker.HtmlAssets] - HTML Notification Files (External, Unmodified)
+; ----------------------------------------------------------------------------
+[WUIBlocker.HtmlAssets]
+HtmlDirectory=Files
+InstallCompletePage=Files\Thankyouinstall.html
+UninstallCompletePage=Files\Thankyouuninstall.html
+GenerateHtmlCode=False
+
+
+; ----------------------------------------------------------------------------
+; [WUIBlocker.Compilers] - Required .NET Framework C# Compilers
+; ----------------------------------------------------------------------------
+[WUIBlocker.Compilers]
+CompilerX86=C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe
+CompilerX64=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+TargetFramework=v4.0.30319
+OptimizationFlag=/optimize+
+NoLogoFlag=/nologo
+
+
+; ----------------------------------------------------------------------------
+; [WUIBlocker.CertificateRequirement] - Trust Store Verification Policy
+; ----------------------------------------------------------------------------
+[WUIBlocker.CertificateRequirement]
+CertificateFileName=WUIBlockerManager_certificate.cer
+CertificateSubject=CN=WUI Blocker Manager
+CertificateFriendlyName=WUI Blocker Manager Certificate
+TargetStoreLocation=LocalMachine
+TargetStoreName=Root
+TargetStoreDisplayName=Trusted Root Certification Authorities
+HaltIfMissing=True
+PreventForceClose=True
+
+
+; ----------------------------------------------------------------------------
+; [WUIBlocker.Subsystems] - Installed Subfolder Directory Map
+; ----------------------------------------------------------------------------
+[WUIBlocker.Subsystems]
+Subfolder01=CoreEngine
+Subfolder02=UpdateShield
+Subfolder03=PolicyGuard
+Subfolder04=ServiceBlocker
+Subfolder05=OrchestratorLock
+Subfolder06=SettingsCloak
+Subfolder07=ShutdownSentinel
+Subfolder08=CatalogStore
+Subfolder09=DriverManifests
+Subfolder10=RegistryVault
+Subfolder11=RuntimeX86
+Subfolder12=RuntimeX64
+
+
+; ----------------------------------------------------------------------------
+; [WUIBlocker.SystemPolicies] - Managed Windows Update Targets
+; ----------------------------------------------------------------------------
+[WUIBlocker.SystemPolicies]
+Service01=wuauserv
+Service02=UsoSvc
+Service03=DoSvc
+Service04=WaaSMedicSvc
+RegistryKey01=HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate
+RegistryKey02=HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+RegistryKey03=HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer
+SettingsHideValue=hide:windowsupdate;windowsupdate-action;windowsupdate-options;windowsupdate-restartoptions;windowsupdate-history;windowsupdate-activehours;windowsupdate-optionalupdates
+ScheduledTaskPath01=\Microsoft\Windows\WindowsUpdate\
+ScheduledTaskPath02=\Microsoft\Windows\UpdateOrchestrator\
+DisableShutdownUpdatePrompt=True
+RestartRequiredOnInstall=True
+RestartRequiredOnUninstall=True
+
+; ============================ END OF AUTORUN.INF ============================
