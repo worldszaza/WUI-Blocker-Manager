@@ -1,0 +1,59 @@
+# ==============================================================================
+# WUI BLOCKER MANAGER - WINDOWS SERVICE CONTROL MATRIX
+# ==============================================================================
+schemaVersion: "1.0.0"
+serviceControlProfile: "StrictWindowsUpdateLockdown"
+
+managedServices:
+  - serviceName: "wuauserv"
+    displayName: "Windows Update"
+    description: "Enables detection, download, and installation of updates for Windows and other programs."
+    installAction:
+      stopService: true
+      forceStop: true
+      registryStartValue: 4
+      startupLabel: "Disabled"
+    uninstallAction:
+      registryStartValue: 3
+      startupLabel: "Manual"
+      startServiceAfterRestore: true
+
+  - serviceName: "UsoSvc"
+    displayName: "Update Orchestrator Service"
+    description: "Manages Windows Updates. If stopped, devices will not be able to download and install the latest updates."
+    installAction:
+      stopService: true
+      forceStop: true
+      registryStartValue: 4
+      startupLabel: "Disabled"
+    uninstallAction:
+      registryStartValue: 2
+      startupLabel: "Automatic"
+      startServiceAfterRestore: false
+
+  - serviceName: "DoSvc"
+    displayName: "Delivery Optimization"
+    description: "Performs content delivery optimization tasks for Windows Update packages."
+    installAction:
+      stopService: true
+      forceStop: true
+      registryStartValue: 4
+      startupLabel: "Disabled"
+    uninstallAction:
+      registryStartValue: 2
+      startupLabel: "Automatic"
+      startServiceAfterRestore: false
+
+  - serviceName: "WaaSMedicSvc"
+    displayName: "Windows Update Medic Service"
+    description: "Enables remediation and protection of Windows Update components."
+    installAction:
+      stopService: true
+      forceStop: true
+      registryStartValue: 4
+      startupLabel: "Disabled"
+      ignoreProtectedAccessDenied: true
+    uninstallAction:
+      registryStartValue: 3
+      startupLabel: "Manual"
+      startServiceAfterRestore: false

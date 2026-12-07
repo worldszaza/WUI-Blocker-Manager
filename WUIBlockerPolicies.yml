@@ -1,0 +1,103 @@
+# ==============================================================================
+# WUI BLOCKER MANAGER - MASTER WINDOWS UPDATE & SETTINGS POLICY SPECIFICATION
+# ==============================================================================
+schemaVersion: "1.0.0"
+product:
+  name: "WUI Blocker Manager"
+  version: "1.0.0.0"
+  installDirectory: 'C:\Program Files (x86)\WUI Blocker Manager'
+  uiMode: "ConsoleOnly"
+  windowsFormsAllowed: false
+
+certificatePolicy:
+  fileName: "WUIBlockerManager_certificate.cer"
+  subject: "CN=WUI Blocker Manager"
+  friendlyName: "WUI Blocker Manager Certificate"
+  requiredStoreLocation: "LocalMachine"
+  requiredStoreName: "Root"
+  requiredStoreDisplayName: "Trusted Root Certification Authorities"
+  blockInstallIfMissing: true
+  preventForceCloseOnError: true
+
+compilerTargets:
+  x86:
+    path: 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe'
+    platformFlag: "/platform:x86"
+    optimizeFlag: "/optimize+"
+  x64:
+    path: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+    platformFlag: "/platform:x64"
+    optimizeFlag: "/optimize+"
+
+registryPolicies:
+  windowsUpdateRoot:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
+    values:
+      - name: "DisableWindowsUpdateAccess"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "DoNotConnectToWindowsUpdateInternetLocations"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "SetDisableUXWUAccess"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "WUServer"
+        type: "REG_SZ"
+        installValue: "http://127.0.0.1"
+        removeOnUninstall: true
+      - name: "WUStatusServer"
+        type: "REG_SZ"
+        installValue: "http://127.0.0.1"
+        removeOnUninstall: true
+
+  automaticUpdates:
+    path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'
+    values:
+      - name: "NoAutoUpdate"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "AUOptions"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "NoAutoRebootWithLoggedOnUsers"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "UseWUServer"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "NoAUShutdownOption"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+      - name: "NoAUAsDefaultShutdownOption"
+        type: "REG_DWORD"
+        installValue: 1
+        removeOnUninstall: true
+
+  settingsVisibilityCloak:
+    path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer'
+    values:
+      - name: "SettingsPageVisibility"
+        type: "REG_SZ"
+        installValue: "hide:windowsupdate;windowsupdate-action;windowsupdate-options;windowsupdate-restartoptions;windowsupdate-history;windowsupdate-activehours;windowsupdate-optionalupdates"
+        removeOnUninstall: true
+
+scheduledTasks:
+  disableOnInstall: true
+  enableOnUninstall: true
+  taskPaths:
+    - '\Microsoft\Windows\WindowsUpdate\'
+    - '\Microsoft\Windows\UpdateOrchestrator\'
+
+completionHooks:
+  installHtml: 'Files\Thankyouinstall.html'
+  uninstallHtml: 'Files\Thankyouuninstall.html'
+  promptSystemRestart: true

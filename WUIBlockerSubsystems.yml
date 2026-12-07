@@ -1,0 +1,77 @@
+# ==============================================================================
+# WUI BLOCKER MANAGER - 12-SUBSYSTEM ARCHITECTURE & ARTIFACT MANIFEST
+# ==============================================================================
+schemaVersion: "1.0.0"
+baseInstallPath: 'C:\Program Files (x86)\WUI Blocker Manager'
+supportedArtifactExtensions:
+  - exe
+  - dll
+  - cat
+  - xml
+  - inf
+  - ini
+  - reg
+  - yml
+  - config
+
+subsystems:
+  - id: 1
+    folder: "CoreEngine"
+    prefixAlpha: "CoreEngAlpha"
+    prefixBeta: "CoreEngBeta"
+    role: "Primary x86/x64 policy coordinator and module dispatcher"
+  - id: 2
+    folder: "UpdateShield"
+    prefixAlpha: "UpdShieldGuard"
+    prefixBeta: "UpdShieldWall"
+    role: "Blocks Windows Update endpoint negotiation and download triggers"
+  - id: 3
+    folder: "PolicyGuard"
+    prefixAlpha: "PolGuardEnforce"
+    prefixBeta: "PolGuardAudit"
+    role: "Maintains HKLM WindowsUpdate and AU Group Policy registry locks"
+  - id: 4
+    folder: "ServiceBlocker"
+    prefixAlpha: "SvcBlockWua"
+    prefixBeta: "SvcBlockUso"
+    role: "Controls wuauserv, UsoSvc, DoSvc, and WaaSMedicSvc startup states"
+  - id: 5
+    folder: "OrchestratorLock"
+    prefixAlpha: "OrchLockGate"
+    prefixBeta: "OrchLockSeal"
+    role: "Suppresses UpdateOrchestrator and WindowsUpdate scheduled tasks"
+  - id: 6
+    folder: "SettingsCloak"
+    prefixAlpha: "SetCloakHide"
+    prefixBeta: "SetCloakMask"
+    role: "Enforces SettingsPageVisibility to hide Windows Update from Settings"
+  - id: 7
+    folder: "ShutdownSentinel"
+    prefixAlpha: "ShutSentPre"
+    prefixBeta: "ShutSentPost"
+    role: "Prevents Update and Shut down / Update and Restart prompts"
+  - id: 8
+    folder: "CatalogStore"
+    prefixAlpha: "CatStoreLocal"
+    prefixBeta: "CatStoreVerify"
+    role: "Stores local security catalog (.cat) and signature metadata"
+  - id: 9
+    folder: "DriverManifests"
+    prefixAlpha: "DrvManHook"
+    prefixBeta: "DrvManStub"
+    role: "Holds driver-style .inf manifests and catalog bindings"
+  - id: 10
+    folder: "RegistryVault"
+    prefixAlpha: "RegVaultBackup"
+    prefixBeta: "RegVaultRule"
+    role: "Stores deterministic .reg policy snapshots for install and rollback"
+  - id: 11
+    folder: "RuntimeX86"
+    prefixAlpha: "Rt86Loader"
+    prefixBeta: "Rt86Worker"
+    role: "32-bit managed runtime compiled with Framework\\v4.0.30319\\csc.exe"
+  - id: 12
+    folder: "RuntimeX64"
+    prefixAlpha: "Rt64Loader"
+    prefixBeta: "Rt64Worker"
+    role: "64-bit managed runtime compiled with Framework64\\v4.0.30319\\csc.exe"
